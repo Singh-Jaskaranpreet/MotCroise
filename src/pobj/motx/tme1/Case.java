@@ -5,7 +5,7 @@ package pobj.motx.tme1;
 public class Case {
 	/** ligne où se trouve la case */
     private int ligne;
-	/** colonne où se trouve la case */  
+	/** colonne où se trouve la case */ 
     private int colonne;
     /** contenu de la case */
     private char c;
@@ -64,7 +64,7 @@ public class Case {
     
     /**
      * Vérifie si le contenu de la case est pleine
-     * @return true si la case est plein
+     * @return true si la case est pleine
      */
     public boolean isPleine(){
         return this.c == '*';
