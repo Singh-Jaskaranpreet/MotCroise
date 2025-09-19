@@ -47,10 +47,10 @@ public class Emplacement {
 	 * @return le mot à cet emplacement
 	 */
 	public String toString() {
-		String mot = "";
+		StringBuilder mot = new StringBuilder();
 		for(Case c : this.cases) {
-			mot += c.getChar();
+			mot.append(c.getChar());
 		}
-		return mot;
+		return mot.toString();
 	}
 }
