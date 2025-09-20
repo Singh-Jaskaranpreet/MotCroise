@@ -1,7 +1,10 @@
 package pobj.motx.tme1;
+
 /**
- * Classe de représentation Case dans une grille
+ * Classe représentant une case dans une grille de mots.
+ * Une case est caractérisée par sa position (ligne et colonne) et par son contenu.
  */
+
 public class Case {
 	/** ligne où se trouve la case */
     private int ligne;
@@ -11,7 +14,7 @@ public class Case {
     private char c;
 
     /**
-	 * Construit une case de coordonnées initiales spécifiés avec un caratère spécifié
+	 * Construit une case de coordonnées initiales spécifiés avec un caratère spécifiés.
 	 * @param lig ligne où se trouve la case
 	 * @param col colonne où se trouve la case
 	 * @param c contenu dans la case
@@ -64,7 +67,7 @@ public class Case {
     
     /**
      * Vérifie si le contenu de la case est pleine
-     * @return true si la case est pleine
+     * @return true si la case est pleine sinon false
      */
     public boolean isPleine(){
         return this.c == '*';

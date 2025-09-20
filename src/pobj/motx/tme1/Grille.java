@@ -1,7 +1,9 @@
 package pobj.motx.tme1;
 /**
- * Classe de représentation Grille du jeu de mots croisés constitué d'une matrice de cases
+ * Classe représentant une grille pour un jeu de mots croisés.
+ * La grille est constituée d'une matrice de {@link Case}.
  */
+
 public class Grille {
 	/** Matrice de cases qui représente la grille*/
     private Case[][] grille;
@@ -10,6 +12,7 @@ public class Grille {
      * Construit une grille de taille spécifié
      * @param hauteur le nombre de lignes dans la grille
      * @param largeur le nombre de colonnes dans la grille
+     * Chaque case est initialisée avec un caractère vide
      */
     public Grille(int hauteur, int largeur){
         this.grille = new Case[hauteur][largeur];
@@ -32,13 +35,15 @@ public class Grille {
     
     /**
      * Dessine la grille sur le terminal
+     *La méthode utilise est  GrilleLoader#serialize pour générer l'affichage.
+     *Retourne la représentation de la grille sous forme de chaîne de caractères
      */
     public String toString(){
     		return GrilleLoader.serialize(this, false);
     }
 
     /**
-     * Renvoie le nombre de lignes dans la grille
+     * Retourne le nombre de lignes dans la grille
      * @return le nombre de lignes dans la grille
      */
     public int nbLig(){
@@ -46,7 +51,7 @@ public class Grille {
     }
 
     /**
-     * Renvoie le nombre de colonnes dans la grille
+     * Retourne le nombre de colonnes dans la grille
      * @return le nombre de colonnes dans la grille
      */
     public int nbCol(){
@@ -54,8 +59,10 @@ public class Grille {
     }
   
     /**
-     * Fais une copie de la grille 
-     * @return la copie de la grille
+     * Crée une copie indépendante de la grille.
+     * Chaque case est dupliquée avec son contenu.
+     * 
+     * @return une nouvelle grille identique à la grille courante
      */
     public Grille copy() {
     	int lig = this.nbLig();

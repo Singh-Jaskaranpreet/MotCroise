@@ -4,8 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Classe de représentation Emplacement contenant une liste de cases.
+ * Classe représentant un emplacement dans une grille de mots croisés.
+ * Un emplacement est une suite de cases formant un mot.
  */
+
 public class Emplacement {
 	/** Liste des cases contenues dans cet emplacement */
 	private List<Case> cases;
@@ -24,8 +26,8 @@ public class Emplacement {
 	}
 	
 
-    /**
-     * Renvoie la taille de l'emplacement.
+	/**
+     * Retourne le nombre de cases contenues dans l'emplacement.
      * @return la taille de l'emplacement
      */
 	public int size() {
@@ -33,19 +35,23 @@ public class Emplacement {
 	}
 	
 
-    /**
-     * Accède à la case spécifiée de l'emplacement.
-     * @param i position de la case dans l'emplacement
-     * @return la case à la position i
+	/**
+     * Accède à la case située à la position spécifiée dans l'emplacement.
+     * @param i l'indice de la case à récupérer
+     * @return la case à l'indice i
      */
 	public Case getCase(int i) {
 		return cases.get(i);
 	}
 	
 	/**
-	 * Renvoie le mot à cet emplacement
-	 * @return le mot à cet emplacement
-	 */
+     * Retourne le mot formé par les cases de cet emplacement.
+     * Chaque caractère de la case est concaténé dans l'ordre de l'emplacement.
+     * 
+     * @return le mot correspondant à cet emplacement
+     */
+	
+	@Override
 	public String toString() {
 		StringBuilder mot = new StringBuilder();
 		for(Case c : this.cases) {
