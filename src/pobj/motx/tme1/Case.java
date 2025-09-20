@@ -10,14 +10,14 @@ public class Case {
     private int ligne;
 	/** colonne où se trouve la case */ 
     private int colonne;
-    /** contenu de la case */
+    /** contenu de la case     */
     private char c;
 
     /**
 	 * Construit une case de coordonnées initiales spécifiés avec un caratère spécifiés.
 	 * @param lig ligne où se trouve la case
 	 * @param col colonne où se trouve la case
-	 * @param c contenu dans la case
+	 * @param c contenu dans llaa Case    
 	 */
     public Case(int lig, int col, char c){
         this.ligne = lig;

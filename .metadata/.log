@@ -1,0 +1,33 @@
+!SESSION 2025-09-20 21:04:29.381 -----------------------------------------------
+eclipse.buildId=4.37.0.20250905-1455
+java.version=21.0.8
+java.vendor=Eclipse Adoptium
+BootLoader constants: OS=macosx, ARCH=aarch64, WS=cocoa, NL=en_FR
+Framework arguments:  -product org.eclipse.epp.package.java.product -keyring /Users/jaskaranpreetsingh/.eclipse_keyring
+Command-line arguments:  -os macosx -ws cocoa -arch aarch64 -product org.eclipse.epp.package.java.product -keyring /Users/jaskaranpreetsingh/.eclipse_keyring
+
+!ENTRY ch.qos.logback.classic 1 0 2025-09-20 21:04:30.345
+!MESSAGE Activated before the state location was initialized. Retry after the state location is initialized.
+
+!ENTRY org.eclipse.lemminx.uber-jar 4 0 2025-09-20 21:04:30.439
+!MESSAGE bundle org.eclipse.lemminx.uber-jar:0.31.0 (870) Component descriptor entry 'OSGI-INF/*.xml' not found
+
+!ENTRY ch.qos.logback.classic 1 0 2025-09-20 21:04:47.142
+!MESSAGE Logback config file: /Users/jaskaranpreetsingh/Documents/TME1_2_3_JAVA/motcroise/.metadata/.plugins/org.eclipse.m2e.logback/logback.2.7.100.20250418-1315.xml
+
+!ENTRY org.eclipse.ui 2 0 2025-09-20 21:04:47.349
+!MESSAGE Warnings while parsing the images from the 'org.eclipse.ui.commandImages' extension point.
+!SUBENTRY 1 org.eclipse.ui 2 0 2025-09-20 21:04:47.349
+!MESSAGE Cannot bind to an undefined command: plug-in='com.genuitec.eclipse.theming.ui', id='com.genuitec.myeclipse.help.darktheme.commandid'
+
+!ENTRY com.genuitec.eclipse.theming.ui 1 0 2025-09-20 21:04:47.574
+!MESSAGE A DevStyle Theme is being activated on this workspace; preparing colors and configuration
+
+!ENTRY com.genuitec.eclipse.theming.ui 1 0 2025-09-20 21:04:47.580
+!MESSAGE DevStyle has archived current color configurations to alternate preferences - will be restored when switching out of the DevStyle Theme
+
+!ENTRY com.genuitec.eclipse.codetogether.ui 1 0 2025-09-20 21:04:51.607
+!MESSAGE Proxies not enabled
+
+!ENTRY com.genuitec.eclipse.codetogether.ui 1 0 2025-09-20 21:04:51.608
+!MESSAGE No proxy data found for url: https://live.codetogether.io/ct-url
