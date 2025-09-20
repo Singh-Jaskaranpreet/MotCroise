@@ -47,7 +47,6 @@ public class Emplacement {
 	/**
      * Retourne le mot formé par les cases de cet emplacement.
      * Chaque caractère de la case est concaténé dans l'ordre de l'emplacement.
-     * 
      * @return le mot correspondant à cet emplacement
      */
 	

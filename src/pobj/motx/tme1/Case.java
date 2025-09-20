@@ -14,10 +14,10 @@ public class Case {
     private char c;
 
     /**
-	 * Construit une case de coordonnées initiales spécifiés avec un caratère spécifiés.
+	 * Construit une case de coordonnées initiales spécifiés avec un caratère spécifié.
 	 * @param lig ligne où se trouve la case
 	 * @param col colonne où se trouve la case
-	 * @param c contenu dans llaa Case    
+	 * @param c contenu dans la Case    
 	 */
     public Case(int lig, int col, char c){
         this.ligne = lig;
@@ -59,7 +59,7 @@ public class Case {
     
     /**
      * Vérifie si le contenu de la case est vide
-     * @return true si la case est vide
+     * @return true si la case est vide sinon false
      */
     public boolean isVide(){
         return this.c == ' ';

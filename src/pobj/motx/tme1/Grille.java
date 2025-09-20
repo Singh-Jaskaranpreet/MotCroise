@@ -34,9 +34,9 @@ public class Grille {
     }
     
     /**
-     * Dessine la grille sur le terminal
-     *La méthode utilise est  GrilleLoader#serialize pour générer l'affichage.
-     *Retourne la représentation de la grille sous forme de chaîne de caractères
+     *Dessine la grille sur le terminal
+     *La méthode utilise est GrilleLoader.serialize pour générer l'affichage.
+     *@return la représentation de la grille sous forme de chaîne de caractères
      */
     public String toString(){
     		return GrilleLoader.serialize(this, false);
@@ -61,7 +61,6 @@ public class Grille {
     /**
      * Crée une copie indépendante de la grille.
      * Chaque case est dupliquée avec son contenu.
-     * 
      * @return une nouvelle grille identique à la grille courante
      */
     public Grille copy() {
