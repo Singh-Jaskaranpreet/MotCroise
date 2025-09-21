@@ -1,6 +1,12 @@
 Il faut créer de nouvelles instances de Case, sinon la copie et la grille originale pointeraient vers les mêmes objets. Les deux grilles partageraient alors les mêmes cases, ce qui ferait que toute modification dans l’une se répercuterait dans l’autre.
 
-Copie de l'execution de TME1test.java
+Résultat de l’exécution de pobj.motx.tme1.test.TME1Tests:
+. Runs: 13/13
+. Errors: 0
+. Failures: 0
+Tous les tests unitaires passent avec succès.
+
+Copie de l'execution de TME1test.java:
 Sep 19, 2025 11:12:12 PM org.junit.platform.launcher.core.DiscoveryIssueNotifier logIssues
 INFO: TestEngine with ID 'junit-platform-suite' encountered a non-critical issue during test discovery:
 
