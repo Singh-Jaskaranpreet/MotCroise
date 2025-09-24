@@ -2,6 +2,9 @@ package pobj.motx.tme2;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 
 /**
  * Un ensemble de mots.
@@ -76,7 +79,19 @@ public class Dictionnaire {
 		}
 	}
 	
+	public static Dictionnaire loadDictionnaire(String path){
+		Dictionnaire dict = new Dictionnaire();
+		try (BufferedReader br = new BufferedReader(new FileReader(path))) {
+			for (String line = br.readLine() ; line != null ; line = br.readLine() ) {
+				dict.add(line);
+			}
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
+		return dict;
+	}
 	public int filtreParLettre(char c, int i) {
 		
 	}
+	
 }
