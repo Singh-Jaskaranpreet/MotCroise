@@ -76,4 +76,14 @@ public class GrillePotentiel {
 		}
 		return false;
 	}
+	
+	
+	
+	public GrillePotentiel fixer(int m, String soluce)
+	{
+		return new GrillePotentiel(this.grille.fixer(m, soluce),this.dict);
+	}
+	
+	
+	
 }

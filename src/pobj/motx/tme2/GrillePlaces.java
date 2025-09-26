@@ -110,7 +110,21 @@ public class GrillePlaces {
 	 * @param soluce
 	 * @return
 	 */
-	public GrillePlaces fixer(int m, String soluce) {
+	public GrillePlaces fixer(int m, String soluce) 
+	{
+		Grille new_g=this.grille.copy();
 		
+		GrillePlaces new_gp=new GrillePlaces(new_g);
+		Emplacement emp_at_m = new_gp.places.get(m);
+		Case c;
+		
+		
+		for(int i =0;i<soluce.length();i++)
+		{
+			c=emp_at_m.getCase(i);
+			c.setChar(soluce.charAt(i));
+		}
+		
+		return new_gp;
 	}
 }
