@@ -93,6 +93,10 @@ public class Dictionnaire
 	
 	
 	
+	/**
+     * Retourne une représentation textuelle du dictionnaire.
+     * @return une chaîne représentant ce dictionnaire
+     */
 	
 	
 	@Override
@@ -107,7 +111,13 @@ public class Dictionnaire
 	
 	
 	
-	
+	/**
+     * Charge un dictionnaire depuis un fichier texte.
+     * Chaque ligne du fichier correspond à un mot ajouté au dictionnaire.
+     *
+     * @param path chemin du fichier à charger
+     * @return une nouvelle instance de {@code Dictionnaire} contenant les mots
+     */
 	
 	public static Dictionnaire loadDictionnaire(String path)
 	{
@@ -125,6 +135,14 @@ public class Dictionnaire
 	
 	
 	
+	
+	/**
+     * Filtre les mots du dictionnaire pour ne conserver que ceux 
+     * qui contiennent un caractère donné à une position précise.
+     * @param c le caractère attendu
+     * @param i la position (index, en partant de 0)
+     * @return le nombre de mots supprimés
+     */
 	
 	public int filtreParLettre(char c, int i) 
 	{

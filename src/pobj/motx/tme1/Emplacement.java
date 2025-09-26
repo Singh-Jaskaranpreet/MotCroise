@@ -8,41 +8,58 @@ import java.util.List;
  * Un emplacement est une suite de cases formant un mot.
  */
 
-public class Emplacement {
+public class Emplacement 
+{
 	/** Liste des cases contenues dans cet emplacement */
 	private List<Case> cases;
 	
 	/** Construit un emplacement vide */
-	public Emplacement() {
+	public Emplacement() 
+	{
 		this.cases = new ArrayList<>();
 	}
+	
+	
+	
 	
 	/**
      * Ajoute une case à la fin de l'emplacement.
      * @param e la case à ajouter
      */
-	public void add(Case e) {
+	public void add(Case e) 
+	{
 		cases.add(e);
 	}
+	
+	
+	
 	
 
 	/**
      * Retourne le nombre de cases contenues dans l'emplacement.
      * @return la taille de l'emplacement
      */
-	public int size() {
+	public int size() 
+	{
 		return cases.size();
 	}
 	
 
+	
+	
+	
 	/**
      * Accède à la case située à la position spécifiée dans l'emplacement.
      * @param i l'indice de la case à récupérer
      * @return la case à l'indice i
      */
-	public Case getCase(int i) {
+	public Case getCase(int i) 
+	{
 		return cases.get(i);
 	}
+	
+	
+	
 	
 	/**
      * Retourne le mot formé par les cases de cet emplacement.
@@ -51,7 +68,8 @@ public class Emplacement {
      */
 	
 	@Override
-	public String toString() {
+	public String toString() 
+	{
 		StringBuilder mot = new StringBuilder();
 		for(Case c : this.cases) {
 			mot.append(c.getChar());

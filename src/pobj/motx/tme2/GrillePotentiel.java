@@ -8,7 +8,8 @@ import pobj.motx.tme1.Case;
 
 
 /**
- * 
+ * Représente une grille avec ses emplacements et les dictionnaires de mots
+ * potentiels qui peuvent être placés dans chaque emplacement.
  */
 public class GrillePotentiel {
 	
@@ -19,8 +20,14 @@ public class GrillePotentiel {
 	
 	
 	/**
-	 * @param grille
-	 * @param dicoComplet
+	 * Construit une grille potentielle à partir d'une grille et d'un dictionnaire complet.
+	 * 
+	 * Pour chaque emplacement de la grille, une copie du dictionnaire est filtrée
+	 * afin de ne garder que les mots de la bonne longueur et compatibles avec
+	 * les lettres déjà placées.
+	 * 
+	 * @param grille la grille contenant les emplacements
+	 * @param dicoComplet le dictionnaire complet à utiliser comme base
 	 */
 	public GrillePotentiel(GrillePlaces grille, Dictionnaire dicoComplet)
 	{
@@ -34,7 +41,7 @@ public class GrillePotentiel {
 			motsPot.add(dict);
 		}
 		
-		//ici je perfer fais un autre boucle mais c'est possible de faire la meme
+		//ici je perfer fais une autre boucle mais c'est possible de faire la meme
 	
 		for(int i=0;i<mots.size();i++)
 		{
@@ -60,6 +67,15 @@ public class GrillePotentiel {
 	
 	
 	
+	
+	
+	
+	/**
+	 * Retourne la liste des dictionnaires filtrés,
+	 * un dictionnaire par emplacement de mot.
+	 *
+	 * @return la liste des dictionnaires de mots potentiels
+	 */
 	public List<Dictionnaire> getMotsPot()
 	{
 		return motsPot;
@@ -67,8 +83,12 @@ public class GrillePotentiel {
 	
 	
 	
+	
 	/**
-	 * @return
+	 * Vérifie si la grille est "morte", c'est-à-dire
+	 * si un emplacement ne possède plus aucun mot possible.
+	 *
+	 * @return {@code true} si au moins un emplacement est vide, sinon {@code false}
 	 */
 	public boolean isDead(){
 		for(Dictionnaire mot : motsPot) {
@@ -79,6 +99,16 @@ public class GrillePotentiel {
 	
 	
 	
+	
+	
+	/**
+	 * Fixe un mot dans un emplacement et retourne une nouvelle grille potentielle.
+	 * L'instance courante reste inchangée.
+	 *
+	 * @param m l'indice de l'emplacement
+	 * @param soluce le mot à placer
+	 * @return une nouvelle instance de {@code GrillePotentiel} avec le mot fixé
+	 */
 	public GrillePotentiel fixer(int m, String soluce)
 	{
 		return new GrillePotentiel(this.grille.fixer(m, soluce),this.dict);
