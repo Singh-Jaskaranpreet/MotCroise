@@ -166,4 +166,30 @@ public class Dictionnaire
 		return cmp;
 	}
 	
+	public EnsembleLettre positionLettre(int pos) {
+		EnsembleLettre ens = new EnsembleLettre(new ArrayList<>());
+		for(String s : mots) {
+			ens.add(s.charAt(pos));
+		}
+		return ens;
+	}
+	
+	public int filtreParEnsemble(EnsembleLettre ens, int i) 
+	{
+		List<String> new_mots=new ArrayList<>();
+		int cmp=0;
+		
+		for(String s: mots )
+		{		
+			if( ens.contains(s.charAt(i)))
+			{
+				new_mots.add(s);
+				cmp++;
+			}
+		}
+		int rep = mots.size()-cmp;
+		mots = new_mots;
+		return rep;
+	}
+	
 }

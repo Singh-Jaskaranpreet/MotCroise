@@ -21,7 +21,7 @@ public class EnsembleLettre {
 	
 	public EnsembleLettre intersection(EnsembleLettre mot) {
 		ArrayList<Character> rep = new ArrayList<Character>();
-		for(Character c : ens) {
+		for(Character c : this.ens) {
 			if(mot.contains(c)) {
 				rep.add(c);
 			}
@@ -33,7 +33,7 @@ public class EnsembleLettre {
 		return ens.contains(c);
 	}
 	
-	public List<Character> get(){
+	public List<Character> getEns(){
 		return ens;
 	}
 }

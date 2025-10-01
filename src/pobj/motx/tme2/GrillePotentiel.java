@@ -114,6 +114,11 @@ public class GrillePotentiel {
 		return new GrillePotentiel(this.grille.fixer(m, soluce),this.dict);
 	}
 	
+	public GrillePlaces getGrille() {
+		return grille;
+	}
 	
-	
+	public Dictionnaire getDict() {
+		return dict;
+	}
 }

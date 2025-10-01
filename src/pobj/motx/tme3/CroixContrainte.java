@@ -1,8 +1,5 @@
 package pobj.motx.tme3;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import pobj.motx.tme2.Dictionnaire;
 import pobj.motx.tme2.EnsembleLettre;
 import pobj.motx.tme2.GrillePotentiel;
@@ -22,27 +19,29 @@ public class CroixContrainte implements IContrainte {
 		Dictionnaire mot1 = grille.getMotsPot().get(m1);
 		Dictionnaire mot2 = grille.getMotsPot().get(m2);
 		
-		EnsembleLettre e1 = new EnsembleLettre(new ArrayList<>());
-		EnsembleLettre e2 = new EnsembleLettre(new ArrayList<>());
-		for(int i = 0; i< mot1.size(); i++) {
-			e1.add(mot1.get(i).charAt(c1));
-		}
-		for(int i = 0; i< mot2.size(); i++) {
-			e2.add(mot2.get(i).charAt(c2));
-		}
+		EnsembleLettre e1 = mot1.positionLettre(c1);
+		EnsembleLettre e2 = mot2.positionLettre(c2);
+
 		EnsembleLettre ef =  e1.intersection(e2);
-		List<Character> lst=ef.get();
+
 		int cpt = 0;
-		for (Character c : lst)
-		{
-			if(ef.size()<e1.size()) {
-				cpt +=mot1.filtreParLettre((char)c, c1);
-			}
-			if(ef.size()<e2.size()) {
-				cpt +=mot2.filtreParLettre((char)c, c2);
-			}
+		if(ef.size()<e1.size()) {
+			cpt +=mot1.filtreParEnsemble(ef, c1);
 		}
+		if(ef.size()<e2.size()) {
+			cpt +=mot2.filtreParEnsemble(ef, c2);
+		}
+
 	
 		return cpt;
+	}
+	
+	public boolean equals(Object other) {
+		if(other == this) return true;
+		if(other == null) return false;
+		if(other instanceof CroixContrainte c) {
+			return (c.m1 == this.m1 && c.c1 == this.c1 && c.m2 == this.m2 && c.c2 == this.c2);
+		}
+		return false;
 	}
 }
