@@ -22,4 +22,12 @@ public class DicoVariable implements IVariable {
 	public String toString() {
 		return "DicoVariable" + ind;
 	}
+	
+	public GrilleContrainte getGrilleC() {
+		return grilleC;
+	}
+	
+	public int getInd() {
+		return ind;
+	}
 }

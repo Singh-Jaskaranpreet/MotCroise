@@ -9,24 +9,34 @@ import pobj.motx.tme3.IVariable;
 
 public class MotX implements ICSP{
 	
-	private List<DicoVariable> list;
+	private List<DicoVariable> listD;
 	
 	public MotX(GrilleContrainte gc) {
-		list = new ArrayList<DicoVariable>();
+		listD = new ArrayList<DicoVariable>();
 		for(int i=0;i<gc.getMotsPot().size();i++) {
-			list.add(new DicoVariable(i,gc));
+			if(gc.getGrille().getPlaces().get(i).hasCaseVide()) {
+				listD.add(new DicoVariable(i,gc));
+			}
 		}
 	}
 	
+	@SuppressWarnings("unchecked")
 	public List<IVariable> getVars(){
-		
+		return (List<IVariable>)(List<?>) listD;
 	}
 	
 	public boolean isConsistent() {
-		
+		List<String> list = null;
+		for(DicoVariable d : listD) {
+			
+		}
 	}
 	
 	public ICSP assign(IVariable vi, String val) {
-		
+		ICSP icsp = null;
+		if(vi instanceof DicoVariable d) {
+			icsp = new MotX(d.getGrilleC().fixer(d.getInd(), val));
+		}
+		return icsp;
 	}
 }
