@@ -184,12 +184,15 @@ public class Dictionnaire
 			if( ens.contains(s.charAt(i)))
 			{
 				new_mots.add(s);
+				
+			}
+			else
+			{
 				cmp++;
 			}
 		}
-		int rep = mots.size()-cmp;
 		mots = new_mots;
-		return rep;
+		return cmp;
 	}
 	
 }
