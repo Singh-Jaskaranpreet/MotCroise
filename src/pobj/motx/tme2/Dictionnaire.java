@@ -195,4 +195,7 @@ public class Dictionnaire
 		return cmp;
 	}
 	
+	public List<String> getMots(){
+		return mots;
+	}
 }
