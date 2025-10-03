@@ -26,7 +26,6 @@ public class MotX implements ICSP{
 	}
 	
 	public boolean isConsistent() {
-		List<String> list = null;
 		for(DicoVariable d : listD) {
 			if(d.getGrilleC().getMotsPot().get(d.getInd()).size() == 0) {
 				return false;
