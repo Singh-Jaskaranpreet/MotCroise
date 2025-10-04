@@ -42,7 +42,6 @@ public class GrillePotentiel {
 		}
 		
 		//ici je perfer fais une autre boucle mais c'est possible de faire la meme
-	
 		for(int i=0;i<mots.size();i++)
 		{
 			Emplacement e= mots.get(i);
@@ -50,26 +49,23 @@ public class GrillePotentiel {
 			for(int j=0; j<e.size(); j++)
 			{
 				Case c = e.getCase(j);
-				
 				char c_at_c=c.getChar();
 				if(c_at_c!=' ')
 				{
-					this.motsPot.get(i).filtreParLettre(c_at_c, j);
-					
+					this.motsPot.get(i).filtreParLettre(c_at_c, j);	
 				}
-		
-				}
+			}
 		}
-		
-		
 		dict = dicoComplet;
 	}
 	
-	
-	
-	
-	
-	
+	public GrillePotentiel(GrillePlaces grille, Dictionnaire dicoComplet, List<Dictionnaire> motpot)
+	{
+		this.grille = grille;
+		motsPot = new ArrayList<Dictionnaire>(motpot);
+		dict = dicoComplet;
+	}	
+
 	/**
 	 * Retourne la liste des dictionnaires filtrés,
 	 * un dictionnaire par emplacement de mot.
@@ -111,7 +107,11 @@ public class GrillePotentiel {
 	 */
 	public GrillePotentiel fixer(int m, String soluce)
 	{
-		return new GrillePotentiel(this.grille.fixer(m, soluce),this.dict);
+		List<Dictionnaire> ld = new ArrayList<Dictionnaire>(motsPot);
+		Dictionnaire d = new Dictionnaire();
+		d.add(soluce);
+		ld.set(m, d);
+		return new GrillePotentiel(this.grille.fixer(m, soluce), this.dict, ld);
 	}
 	
 	public GrillePlaces getGrille() {

@@ -12,10 +12,8 @@ public class EnsembleLettre {
 	}
 	
 	public boolean add(Character c) {
-		if(ens.contains(c)==false) {
-			return ens.add(c);
-		}
-		return false;
+		if(ens.contains(c)) return false; 
+		return ens.add(c);
 	}
 	
 	public int size() {

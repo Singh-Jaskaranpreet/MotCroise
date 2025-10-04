@@ -19,8 +19,8 @@ public class CroixContrainte implements IContrainte {
 		Dictionnaire mot1 = grille.getMotsPot().get(m1);
 		Dictionnaire mot2 = grille.getMotsPot().get(m2);
 		
-		EnsembleLettre e1 = mot1.positionLettre(c1);
-		EnsembleLettre e2 = mot2.positionLettre(c2);
+		EnsembleLettre e1 = mot1.charAt(c1);
+		EnsembleLettre e2 = mot2.charAt(c2);
 
 		EnsembleLettre ef =  e1.intersection(e2);
 
@@ -32,7 +32,6 @@ public class CroixContrainte implements IContrainte {
 			cpt +=mot2.filtreParEnsemble(ef, c2);
 		}
 
-	
 		return cpt;
 	}
 	

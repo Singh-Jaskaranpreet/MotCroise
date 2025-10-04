@@ -166,7 +166,6 @@ public class GrillePlaces {
 		Emplacement emp_at_m = new_gp.places.get(m);
 		Case c;
 		
-		
 		for(int i =0;i<soluce.length();i++)
 		{
 			c=emp_at_m.getCase(i);

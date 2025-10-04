@@ -15,7 +15,7 @@ public class Dictionnaire
 
 	// stockage des mots
 	private List<String> mots = new ArrayList<>();
-	
+	private EnsembleLettre[] cache = null;
 	
 
 	/**
@@ -63,6 +63,7 @@ public class Dictionnaire
 	{
 		Dictionnaire copy = new Dictionnaire();
 		copy.mots.addAll(mots);
+		copy.cache = this.cache;
 		return copy;
 	}
 
@@ -184,7 +185,6 @@ public class Dictionnaire
 			if( ens.contains(s.charAt(i)))
 			{
 				new_mots.add(s);
-				
 			}
 			else
 			{
@@ -192,10 +192,26 @@ public class Dictionnaire
 			}
 		}
 		mots = new_mots;
+		if(cmp>0) {
+			cache = null;
+		}
 		return cmp;
 	}
 	
 	public List<String> getMots(){
 		return mots;
+	}
+	
+	public EnsembleLettre charAt(int i) {
+		if(mots.isEmpty()) return null;
+		if(cache == null) cache = new EnsembleLettre[mots.get(0).length()];
+		if(cache[i] == null) {
+			EnsembleLettre l = new EnsembleLettre(new ArrayList<>());
+			for(String s : mots) {
+				l.add(s.charAt(i));
+			}
+			cache[i] = l;
+		}
+		return cache[i];
 	}
 }
