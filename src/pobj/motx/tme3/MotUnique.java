@@ -7,10 +7,12 @@ import pobj.motx.tme2.GrillePotentiel;
 
 public class MotUnique implements IContrainte{
 	
+	private int taille;
 	private int m;
 	
-	public MotUnique(int i) {
-		m = i;
+	public MotUnique(int t, int m) {
+		taille = t;
+		this.m = m;
 	}
 	
 	public int reduce(GrillePotentiel grille) {
@@ -18,10 +20,10 @@ public class MotUnique implements IContrainte{
 		int cmp = 0;
 		for(int i = 0; i<ld.size(); i++) {
 			if(i!=m) {
-				if(ld.get(m).size() > 0) {
+				if(ld.get(i).getMots().size() == taille) {
 					if(ld.get(i).getMots().remove(ld.get(m).get(0))) cmp++;
-				}
-			}	
+				}	
+			}
 		}
 		return cmp;
 	}

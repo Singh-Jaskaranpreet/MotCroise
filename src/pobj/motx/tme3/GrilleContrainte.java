@@ -51,14 +51,6 @@ public class GrilleContrainte extends GrillePotentiel{
 				}
 			}
 		}
-		/* Mis en commentaire sinon le Test3 ne maeche pas car plusieurs emplacement qui ont le meme potentiel de taille 1.
-		for(int i = 0; i< this.getMotsPot().size(); i++) {
-			if(this.getMotsPot().get(i).size() == 1) {
-				IContrainte c = new MotUnique(i);
-				contraintes.add(c);
-			}
-		}
-		*/
 		propage();
 	}
 	
@@ -88,7 +80,7 @@ public class GrilleContrainte extends GrillePotentiel{
 			}
 		}
 		List<IContrainte> lc = new ArrayList<>(contraintes);
-		lc.add(new MotUnique(m));
+		lc.add(new MotUnique(soluce.length(), m));
 		return new GrilleContrainte(super.getGrille().fixer(m, soluce),super.getDict(), ld, lc);
 	}
 	
