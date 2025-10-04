@@ -51,47 +51,20 @@ public class GrilleContrainte extends GrillePotentiel{
 				}
 			}
 		}
+		/* Mis en commentaire sinon le Test3 ne maeche pas car plusieurs emplacement qui ont le meme potentiel de taille 1.
+		for(int i = 0; i< this.getMotsPot().size(); i++) {
+			if(this.getMotsPot().get(i).size() == 1) {
+				IContrainte c = new MotUnique(i);
+				contraintes.add(c);
+			}
+		}
+		*/
 		propage();
 	}
 	
-	public GrilleContrainte(GrillePlaces grille, Dictionnaire dicoComplet, List<Dictionnaire> motpot) {
+	public GrilleContrainte(GrillePlaces grille, Dictionnaire dicoComplet, List<Dictionnaire> motpot, List<IContrainte> lcontrainte) {
 		super(grille, dicoComplet, motpot);
-		contraintes = new ArrayList<IContrainte>();
-		List<Emplacement> ho = new ArrayList<Emplacement>();
-		List<Emplacement> ve = new ArrayList<Emplacement>();
-		int nb=0;
-		for(Emplacement emp : grille.getPlaces()) {
-			if(nb<grille.getNbHorizontal()) {
-				ho.add(emp);
-				nb++;
-			} else {
-				ve.add(emp);
-			}
-		}
-		
-		Case ch;
-		Case cv;
-		Emplacement v;
-		Emplacement h;
-		
-		for(int m1 = 0; m1<ho.size(); m1++) {
-			h = ho.get(m1);
-			for(int c1 = 0; c1<h.size(); c1++) {
-				ch = h.getCase(c1);
-				for(int m2 = 0; m2<ve.size(); m2++) {
-					v = ve.get(m2);
-					for(int c2 = 0; c2< v.size(); c2++) {
-						cv = v.getCase(c2);
-						if(ch.isVide()) {
-							if(ch.getLig() == cv.getLig() && ch.getCol() == cv.getCol()) {
-								IContrainte c = new CroixContrainte(m1,c1,nb+m2,c2);
-								contraintes.add(c);
-							}
-						}
-					}
-				}
-			}
-		}
+		contraintes = lcontrainte;
 		propage();
 	}
 	
@@ -114,7 +87,9 @@ public class GrilleContrainte extends GrillePotentiel{
 				}
 			}
 		}
-		return new GrilleContrainte(super.getGrille().fixer(m, soluce),super.getDict(), ld);
+		List<IContrainte> lc = new ArrayList<>(contraintes);
+		lc.add(new MotUnique(m));
+		return new GrilleContrainte(super.getGrille().fixer(m, soluce),super.getDict(), ld, lc);
 	}
 	
 	private boolean propage() {
