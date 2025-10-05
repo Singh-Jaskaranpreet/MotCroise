@@ -57,12 +57,18 @@ public class GrillePotentiel {
 		dict = dicoComplet;
 	}
 	
+	/**
+	 * @param grille la grille contenant les emplacements
+	 * @param dicoComplet le dictionnaire complet à utiliser comme base
+	 * @param motpot les mots potentielles de chaque emplacements
+	 */
 	public GrillePotentiel(GrillePlaces grille, Dictionnaire dicoComplet, List<Dictionnaire> motpot)
 	{
 		this.grille = grille;
 		dict = dicoComplet;
 		List<Emplacement> mots = grille.getPlaces();
-		List<Dictionnaire> ld = new ArrayList<>();
+		List<Dictionnaire> ld = new ArrayList<>();;
+		Case c;
 		for (Dictionnaire d : motpot) {
 		    ld.add(d.copy());
 		}
@@ -71,7 +77,7 @@ public class GrillePotentiel {
 			Emplacement e= mots.get(i);
 			for(int j=0; j<e.size(); j++)
 			{
-				Case c = e.getCase(j);
+				c = e.getCase(j);
 				if(c.isVide()==false) {
 					ld.get(i).filtreParLettre(c.getChar(), j);	
 				}
@@ -92,8 +98,6 @@ public class GrillePotentiel {
 	}
 	
 	
-	
-	
 	/**
 	 * Vérifie si la grille est "morte", c'est-à-dire
 	 * si un emplacement ne possède plus aucun mot possible.
@@ -106,9 +110,6 @@ public class GrillePotentiel {
 		}
 		return false;
 	}
-	
-	
-	
 	
 	
 	/**
@@ -124,10 +125,18 @@ public class GrillePotentiel {
 		return new GrillePotentiel(grille.fixer(m, soluce), this.dict, motsPot);
 	}
 	
+	/**
+	 * Retourne la grille associée à cet objet.
+	 * @return la grille de type {@link GrillePlaces} associée
+	 */
 	public GrillePlaces getGrille() {
 		return grille;
 	}
 	
+	/**
+	 * Retourne le dictionnaire associé à cet objet.
+	 * @return le dictionnaire de type {@link Dictionnaire} associé
+	 */
 	public Dictionnaire getDict() {
 		return dict;
 	}

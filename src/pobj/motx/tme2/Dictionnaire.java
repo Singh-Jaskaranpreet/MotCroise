@@ -173,14 +173,13 @@ public class Dictionnaire
 		return cmp;
 	}
 	
-	public EnsembleLettre positionLettre(int pos) {
-		EnsembleLettre ens = new EnsembleLettre(new ArrayList<>());
-		for(String s : mots) {
-			ens.add(s.charAt(pos));
-		}
-		return ens;
-	}
-	
+	/**
+     * Filtre les mots du dictionnaire pour ne conserver que ceux 
+     * qui contiennent l'ensemble des caractères donné à une position précise.
+     * @param ens l'ensemble attendu
+     * @param i la position (index, en partant de 0)
+     * @return le nombre de mots supprimés
+     */
 	public int filtreParEnsemble(EnsembleLettre ens, int i) 
 	{
 		List<String> new_mots=new ArrayList<>();
@@ -208,6 +207,11 @@ public class Dictionnaire
 		return mots;
 	}
 	
+	/**
+	 * Retourne l'ensemble des lettres a la position i
+	 * @param i position a laquelle on cherche la lettre
+	 * @return l'ensemble des lettres a la position i
+	 */
 	public EnsembleLettre charAt(int i) {
 		EnsembleLettre l = new EnsembleLettre(new ArrayList<>());
 		if(mots.isEmpty()) return l;

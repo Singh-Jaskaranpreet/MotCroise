@@ -5,23 +5,39 @@ import java.util.List;
 import pobj.motx.tme2.Dictionnaire;
 import pobj.motx.tme2.GrillePotentiel;
 
+/**
+ * Classe representant la contrainte de l'unicite d'un mot
+ */
 public class MotUnique implements IContrainte{
 	
+	/** taille du mot */
 	private int taille;
+	
+	
+	/** emplacement du mot */
 	private int m;
 	
+	/**
+	 * Construit un mot unique a l'emplacement m dont la taille est t
+	 * @param t taille du mot
+	 * @param m emplacement du mot
+	 */
 	public MotUnique(int t, int m) {
 		taille = t;
 		this.m = m;
 	}
 	
+	
+	/**
+	 *Reduit le potentielle de certain emplacement pour qu'ils suivent les contraintes
+	 *@param grille grille ou on va supprime le potentielle de certain emplacement
+	 *@return cpt le nombre de mot supprime
+	 */
 	public int reduce(GrillePotentiel grille) {
 		List<Dictionnaire> ld = grille.getMotsPot();
 		List<String> d;
 		int cmp = 0;
-		System.out.println("nouvelle fois\n");
 		for(int i = 0; i<ld.size(); i++) {
-			System.out.println(ld.get(m).size()+"   ");
 			if(i!=m) {
 				d = ld.get(i).getMots();
 				if(d.size() != 0) {

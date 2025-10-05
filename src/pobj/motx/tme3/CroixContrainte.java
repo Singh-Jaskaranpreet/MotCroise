@@ -4,10 +4,23 @@ import pobj.motx.tme2.Dictionnaire;
 import pobj.motx.tme2.EnsembleLettre;
 import pobj.motx.tme2.GrillePotentiel;
 
+/**
+ * Classe representant une contraintes entre l'intersection entre deux emplacements
+ */
 public class CroixContrainte implements IContrainte {
 	
+	/**
+	 * m1 et m2 sont les emplacements
+	 * c1 et c2 sont les cases de m1 et m2 respectivement
+	 */
 	int m1, m2, c1, c2;
 	
+	/**
+	 * @param m1 emplacement 1
+	 * @param c1 case de l'emplacement 1
+	 * @param m2 emplacement 2
+	 * @param c2 case de l'emplacement 2
+	 */
 	public CroixContrainte(int m1, int c1, int m2, int c2) {
 		this.m1 = m1;
 		this.m2 = m2;
@@ -15,6 +28,11 @@ public class CroixContrainte implements IContrainte {
 		this.c2 = c2;
 	}
 	
+	/**
+	 *Reduit le potentielle de certain emplacement pour qu'ils suivent les contraintes
+	 *@param grille grille ou on va supprime le potentielle de certain emplacement
+	 *@return cpt le nombre de mot supprime
+	 */
 	public int reduce(GrillePotentiel grille) {
 		Dictionnaire mot1 = grille.getMotsPot().get(m1);
 		Dictionnaire mot2 = grille.getMotsPot().get(m2);

@@ -58,6 +58,10 @@ public class Emplacement
 		return cases.get(i);
 	}
 	
+	/**
+	 * Regarde si un emplacement a une case vide
+	 * @return true si l'emplacement possede une case vide
+	 */
 	public boolean hasCaseVide() {
 		for(Case c : cases) {
 			if(c.isVide()) {

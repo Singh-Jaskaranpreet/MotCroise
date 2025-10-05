@@ -9,10 +9,19 @@ import pobj.motx.tme2.Dictionnaire;
 import pobj.motx.tme2.GrillePlaces;
 import pobj.motx.tme2.GrillePotentiel;
 
+/**
+ * Classe qui represente une grillePotentiel mais avec des contraintes.
+ */
 public class GrilleContrainte extends GrillePotentiel{
 	
+	/** Liste des contraintes */
 	private List<IContrainte> contraintes;
 	
+	/**
+	 * Construit la grille en cherchant les contraintes
+	 * @param grille la grille contenant les emplacements
+	 * @param dicoComplet le dictionnaire complet à utiliser comme base
+	 */
 	public GrilleContrainte(GrillePlaces grille, Dictionnaire dicoComplet) {
 		super(grille, dicoComplet);
 		contraintes = new ArrayList<IContrainte>();
@@ -54,12 +63,27 @@ public class GrilleContrainte extends GrillePotentiel{
 		propage();
 	}
 	
+	/**
+	 * Construit la grille en diminuant les mots possibles pour chaque emplacement s'il ne suit pas les contraintes
+	 * @param grille la grille contenant les emplacements
+	 * @param dicoComplet le dictionnaire complet à utiliser comme base
+	 * @param motpot les mots potentielles de chaque emplacements
+	 * @param lcontrainte la liste des contraintes
+	 */
 	public GrilleContrainte(GrillePlaces grille, Dictionnaire dicoComplet, List<Dictionnaire> motpot, List<IContrainte> lcontrainte) {
 		super(grille, dicoComplet, motpot);
 		contraintes = lcontrainte;
 		propage();
 	}
 	
+	/**
+	 * Fixe un mot dans un emplacement et retourne une nouvelle grille contrainte.
+	 * L'instance courante reste inchangée.
+	 *
+	 * @param m l'indice de l'emplacement
+	 * @param soluce le mot à placer
+	 * @return une nouvelle instance de {@code GrilleContrainte} avec le mot fixé
+	 */
 	public GrilleContrainte fixer(int m, String soluce)
 	{
 		//List<IContrainte> lc = new ArrayList<>(contraintes);
@@ -67,6 +91,10 @@ public class GrilleContrainte extends GrillePotentiel{
 		return new GrilleContrainte(super.getGrille().fixer(m, soluce),super.getDict(), super.getMotsPot(), contraintes);
 	}
 	
+	/**
+	 * @return true si on a bien supprimer les mots des emplacements
+	 * 		   false si un emplacement n'a plus de mot possible
+	 */
 	private boolean propage() {
 		int nb = 0;
 		while(true) {
