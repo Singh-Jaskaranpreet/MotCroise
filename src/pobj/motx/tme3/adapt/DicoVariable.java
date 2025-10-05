@@ -6,15 +6,19 @@ import pobj.motx.tme3.GrilleContrainte;
 import pobj.motx.tme3.IVariable;
 
 /**
- * Classe reprensentant une varia
+ * Classe reprensentant une variable
  */
-public class DicoVariable implements IVariable {
+public class DicoVariable implements IVariable 
+{
+	
 	
 	/** Indice de la variable dans la grille de contraintes. */
 	private int ind;
 
+	
 	/** Référence vers la grille de contraintes associée. */
 	private GrilleContrainte grilleC;
+	
 	
 	/**
      * Crée une nouvelle variable de dictionnaire.
@@ -22,29 +26,53 @@ public class DicoVariable implements IVariable {
      * @param i l'indice de la variable dans la grille de contraintes
      * @param g la grille de contraintes associée à cette variable
      */
-	public DicoVariable(int i, GrilleContrainte g) {
+	public DicoVariable(int i, GrilleContrainte g) 
+	{
 		ind = i;
 		grilleC = g;
 	}
+	
 	
 	/**
     * Retourne le domaine de la variable, c’est-à-dire la liste des mots 
     * actuellement possibles pour cette position dans la grille de contraintes.
     * @return la liste des mots possibles pour cette variable
     */
-	public List<String> getDomain(){
+	public List<String> getDomain()
+	{
 		return grilleC.getMotsPot().get(ind).getMots();
 	}
 	
-	public String toString() {
+	
+	/**
+     * Retourne une représentation textuelle de cette variable.
+     *
+     * @return une chaîne de caractères indiquant l’indice de la variable
+     */
+	public String toString() 
+	{
 		return "DicoVariable" + ind;
 	}
 	
-	public GrilleContrainte getGrilleC() {
+	
+	/**
+     * Retourne la grille de contraintes associée à cette variable.
+     *
+     * @return la GrilleContrainte liée à cette variable
+     */
+	public GrilleContrainte getGrilleC() 
+	{
 		return grilleC;
 	}
 	
-	public int getInd() {
+	
+	/**
+     * Retourne l’indice de cette variable dans la grille de contraintes.
+     *
+     * @return l’indice correspondant à cet emplacement de mot
+     */
+	public int getInd() 
+	{
 		return ind;
 	}
 }
