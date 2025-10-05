@@ -37,6 +37,9 @@ public class GrilleSolverTest {
 		
 		long timestamp = System.currentTimeMillis();
 		ICSP solution = solver.solve(problem);
+		if(solution instanceof MotX x) {
+			System.out.println(x.getGrille().getGrille().getGrille());
+		}
 		System.out.println("Solution \n" + solution + " \nCalculée en "+ (System.currentTimeMillis() - timestamp) +" ms " );
 	}
 

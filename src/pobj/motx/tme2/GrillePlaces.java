@@ -34,7 +34,9 @@ public class GrillePlaces {
 	}
 
 	
-	
+	public Grille getGrille() {
+		return grille;
+	}
 	
 	
 	/**

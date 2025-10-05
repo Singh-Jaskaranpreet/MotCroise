@@ -15,13 +15,14 @@ public class MotX implements ICSP{
 	
 	/** Liste des variables de dictionnaire représentant les mots à placer dans la grille. */
 	private List<DicoVariable> listD;
-	
+	private GrilleContrainte grille;
 
     /**
      * Construit un problème de mots croisés à partir d’une grille de contraintes donnée.
      * @param gc la grille de contraintes utilisée pour initialiser le problème
      */
 	public MotX(GrilleContrainte gc) {
+		grille = gc;
 		listD = new ArrayList<DicoVariable>();
 		List<Emplacement> le = gc.getGrille().getPlaces();
 		for(int i=0;i<le.size();i++) {
@@ -71,5 +72,8 @@ public class MotX implements ICSP{
 			return new MotX(d.getGrilleC().fixer(d.getInd(), val));
 		}
 		return null;
+	}
+	public GrilleContrainte getGrille() {
+		return grille;
 	}
 }
