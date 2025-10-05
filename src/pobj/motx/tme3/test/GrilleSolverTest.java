@@ -10,15 +10,15 @@ import pobj.motx.tme3.GrilleContrainte;
 import pobj.motx.tme3.ICSP;
 import pobj.motx.tme3.adapt.MotX;
 import pobj.motx.tme3.csp.CSPSolver;
+import pobj.motx.tme3.csp.StratFirst;
 import pobj.motx.tme3.csp.StratFreq;
-import pobj.motx.tme3.csp.StratMin;
 
 public class GrilleSolverTest {
 
 	@Test
 	public void testHard() {
 		Dictionnaire gut = Dictionnaire.loadDictionnaire("data/frgut.txt");
-		Grille gr = GrilleLoader.loadGrille("data/easy.grl");
+		Grille gr = GrilleLoader.loadGrille("data/hard.grl");
 
 		System.out.println(gr);
 
@@ -32,7 +32,7 @@ public class GrilleSolverTest {
 		CSPSolver solver = new CSPSolver();
 
 		// solver.setChoixVarStrat(new StratFirst());
-		solver.setChoixVarStrat(new StratMin());
+		solver.setChoixVarStrat(new StratFirst());
 		solver.setChoixValStrat(new StratFreq());
 		
 		long timestamp = System.currentTimeMillis();
