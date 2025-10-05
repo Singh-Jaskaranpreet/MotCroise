@@ -62,26 +62,9 @@ public class GrilleContrainte extends GrillePotentiel{
 	
 	public GrilleContrainte fixer(int m, String soluce)
 	{
-		GrillePlaces g = this.getGrille().fixer(m, soluce);
-		List<Emplacement> mots = g.getPlaces();
-		List<Dictionnaire> ld = new ArrayList<>();
-		for (Dictionnaire d : this.getMotsPot()) {
-		    ld.add(d.copy());
-		}
-		for(int i=0;i<mots.size();i++)
-		{
-			Emplacement e= mots.get(i);
-			for(int j=0; j<e.size(); j++)
-			{
-				Case c = e.getCase(j);
-				if(c.isVide()==false) {
-					ld.get(i).filtreParLettre(c.getChar(), j);	
-				}
-			}
-		}
-		List<IContrainte> lc = new ArrayList<>(contraintes);
-		lc.add(new MotUnique(soluce.length(), m));
-		return new GrilleContrainte(super.getGrille().fixer(m, soluce),super.getDict(), ld, lc);
+		//List<IContrainte> lc = new ArrayList<>(contraintes);
+		//lc.add(new MotUnique(soluce.length(), m));
+		return new GrilleContrainte(super.getGrille().fixer(m, soluce),super.getDict(), super.getMotsPot(), contraintes);
 	}
 	
 	private boolean propage() {

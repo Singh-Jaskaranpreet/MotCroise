@@ -88,6 +88,9 @@ public class Dictionnaire
 				cpt++;
 		}
 		mots = cible;
+		if(cpt>0) {
+			cache = null;
+		}
 		return cpt;
 	}
 
@@ -164,6 +167,9 @@ public class Dictionnaire
 			}
 		}
 		this.mots = new_mots;
+		if(cmp>0) {
+			cache = null;
+		}
 		return cmp;
 	}
 	
@@ -203,10 +209,10 @@ public class Dictionnaire
 	}
 	
 	public EnsembleLettre charAt(int i) {
-		if(mots.isEmpty()) return null;
+		EnsembleLettre l = new EnsembleLettre(new ArrayList<>());
+		if(mots.isEmpty()) return l;
 		if(cache == null) cache = new EnsembleLettre[mots.get(0).length()];
 		if(cache[i] == null) {
-			EnsembleLettre l = new EnsembleLettre(new ArrayList<>());
 			for(String s : mots) {
 				l.add(s.charAt(i));
 			}

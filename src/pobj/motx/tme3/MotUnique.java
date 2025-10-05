@@ -17,12 +17,18 @@ public class MotUnique implements IContrainte{
 	
 	public int reduce(GrillePotentiel grille) {
 		List<Dictionnaire> ld = grille.getMotsPot();
+		List<String> d;
 		int cmp = 0;
+		System.out.println("nouvelle fois\n");
 		for(int i = 0; i<ld.size(); i++) {
+			System.out.println(ld.get(m).size()+"   ");
 			if(i!=m) {
-				if(ld.get(i).getMots().size() == taille) {
-					if(ld.get(i).getMots().remove(ld.get(m).get(0))) cmp++;
-				}	
+				d = ld.get(i).getMots();
+				if(d.size() != 0) {
+					if(d.get(0).length() == taille) {
+						if(d.remove(ld.get(m).get(0))) cmp++;
+					}	
+				}
 			}
 		}
 		return cmp;

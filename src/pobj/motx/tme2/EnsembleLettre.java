@@ -20,14 +20,8 @@ public class EnsembleLettre {
 		return ens.size();
 	}
 	
-	public EnsembleLettre intersection(EnsembleLettre mot) {
-		ArrayList<Character> rep = new ArrayList<Character>();
-		for(Character c : this.ens) {
-			if(mot.contains(c)) {
-				rep.add(c);
-			}
-		}
-		return new EnsembleLettre(rep);
+	public void intersection(EnsembleLettre mot) {
+		ens.retainAll(mot.ens);
 	}
 	
 	public boolean contains(Character c) {

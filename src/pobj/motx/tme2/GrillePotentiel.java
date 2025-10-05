@@ -60,8 +60,24 @@ public class GrillePotentiel {
 	public GrillePotentiel(GrillePlaces grille, Dictionnaire dicoComplet, List<Dictionnaire> motpot)
 	{
 		this.grille = grille;
-		motsPot = motpot;
 		dict = dicoComplet;
+		List<Emplacement> mots = grille.getPlaces();
+		List<Dictionnaire> ld = new ArrayList<>();
+		for (Dictionnaire d : motpot) {
+		    ld.add(d.copy());
+		}
+		for(int i=0;i<mots.size();i++)
+		{
+			Emplacement e= mots.get(i);
+			for(int j=0; j<e.size(); j++)
+			{
+				Case c = e.getCase(j);
+				if(c.isVide()==false) {
+					ld.get(i).filtreParLettre(c.getChar(), j);	
+				}
+			}
+		}
+		motsPot = ld;
 	}	
 
 	/**
@@ -105,24 +121,7 @@ public class GrillePotentiel {
 	 */
 	public GrillePotentiel fixer(int m, String soluce)
 	{	
-		GrillePlaces g = grille.fixer(m, soluce);
-		List<Emplacement> mots = g.getPlaces();
-		List<Dictionnaire> ld = new ArrayList<>();
-		for (Dictionnaire d : motsPot) {
-		    ld.add(d.copy());
-		}
-		for(int i=0;i<mots.size();i++)
-		{
-			Emplacement e= mots.get(i);
-			for(int j=0; j<e.size(); j++)
-			{
-				Case c = e.getCase(j);
-				if(c.isVide()==false) {
-					ld.get(i).filtreParLettre(c.getChar(), j);	
-				}
-			}
-		}
-		return new GrillePotentiel(g, this.dict, ld);
+		return new GrillePotentiel(grille.fixer(m, soluce), this.dict, motsPot);
 	}
 	
 	public GrillePlaces getGrille() {

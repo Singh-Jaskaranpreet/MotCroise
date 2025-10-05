@@ -21,15 +21,15 @@ public class CroixContrainte implements IContrainte {
 		
 		EnsembleLettre e1 = mot1.charAt(c1);
 		EnsembleLettre e2 = mot2.charAt(c2);
-
-		EnsembleLettre ef =  e1.intersection(e2);
+		int taille = e1.size();
+		e1.intersection(e2);
 
 		int cpt = 0;
-		if(ef.size()<e1.size()) {
-			cpt +=mot1.filtreParEnsemble(ef, c1);
+		if(e1.size()<taille) {
+			cpt +=mot1.filtreParEnsemble(e1, c1);
 		}
-		if(ef.size()<e2.size()) {
-			cpt +=mot2.filtreParEnsemble(ef, c2);
+		if(e1.size()<e2.size()) {
+			cpt +=mot2.filtreParEnsemble(e1, c2);
 		}
 
 		return cpt;
